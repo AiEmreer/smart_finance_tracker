@@ -1,17 +1,23 @@
-# smart_finance_tracker
+# Cüzdanım · Smart Financial Tracker
 
-A new Flutter project.
+Flutter ile geliştirilmiş Türkçe kişisel finans takibi uygulaması.
 
-## Getting Started
+- Gelir, harcama, aylık bütçe ve net bakiye.
+- Kategori bazlı harcama grafiği ve düzenlenebilir kayıt geçmişi.
+- Türkçe sesli harcama girişi: tutar/kategori önerisi, kaydetmeden önce kontrol.
+- Yerel kayıtlar, isteğe bağlı mikrofon izni, uygulama içi gizlilik açıklaması.
 
-This project is a starting point for a Flutter application.
+## Geliştirme
 
-A few resources to get you started if this is your first Flutter project:
+Projenin doğrulama ortamı Flutter 3.47.9 / Dart 3.13.7'dir.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```sh
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Yayın adımları, imzalama, Google Play içerik hazırlıkları ve mevcut APK ile ilgili
+dikkat edilmesi gerekenler: [Play Store kontrol listesi](docs/PLAY_STORE.md).
+Premium özellikleri bu sürümde yer almaz.

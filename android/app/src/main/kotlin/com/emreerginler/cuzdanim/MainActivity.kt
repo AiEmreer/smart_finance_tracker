@@ -1,4 +1,4 @@
-package com.example.smart_finance_tracker
+package com.emreerginler.cuzdanim
 
 import io.flutter.embedding.android.FlutterActivity
 
