@@ -69,3 +69,5 @@ Yeni kişisel geliştirici hesapları için [12 test kullanıcısının 14 gün 
 - Açılış ekranı 12 saniye görünür; Emre Erginler adı ayrı, büyük ve kalın. Devam et düğmesi süreyi beklemeden geçiş sağlar.
 - Kira, elektrik, su, telefon, doğalgaz, internet ve diğer faturalar ayrı; sesli öneri de destekler. Önceden kaydedilen Faturalar verileri korunur.
 - Flutter statik analizi temiz, 14 otomatik test başarılı. Arayüz önizlemeleri güncellendi.
+
+- 1.1.1 üretim AAB derlemesi (50,9 MB, imzasız), `bundletool validate`, ZIP kontrolü başarılı. Manifest sürümü 1.1.1+3, min API 24, hedef API 36. `PAGE_ALIGNMENT_16K`; 12 native kütüphanede en düşük LOAD hizası 16 KB. SHA-256: `ef3d912fe896f74a83f89cec09c48961bcb8031a55eb6dfa0e6cd9cf897f4d4a`. Fiziksel cihaz ve Play Console doğrulaması henüz yapılmadı.
