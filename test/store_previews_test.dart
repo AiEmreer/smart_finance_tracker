@@ -94,7 +94,7 @@ void main() {
     });
     await tester.pump(const Duration(milliseconds: 200));
     await capture('01-opening');
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 12));
     await tester.pumpAndSettle();
     await capture('02-dashboard');
     await tester.tap(find.text('Harcama Ekle'));
@@ -102,5 +102,8 @@ void main() {
     await tester.enterText(find.byType(TextFormField), '85,00');
     await tester.pumpAndSettle();
     await capture('03-expense');
+    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.pumpAndSettle();
+    await capture('04-bill-categories');
   }, skip: Platform.environment['CUZDANIM_RENDER_PREVIEWS'] != '1');
 }

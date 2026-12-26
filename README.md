@@ -3,7 +3,7 @@
 Flutter ile geliştirilmiş Türkçe kişisel finans takibi uygulaması.
 
 - Gelir, harcama, aylık bütçe ve net bakiye.
-- Kategori bazlı harcama grafiği ve düzenlenebilir kayıt geçmişi.
+- Kategori bazlı harcama grafiği ve düzenlenebilir kayıt geçmişi. Kira, elektrik, su, telefon, doğalgaz ve internet faturaları ayrı kategorilerdir.
 - Türkçe sesli harcama girişi: tutar/kategori önerisi, kaydetmeden önce kontrol.
 - Yerel kayıtlar, isteğe bağlı mikrofon izni, uygulama içi gizlilik açıklaması.
 

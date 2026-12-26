@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 class BrandSplash extends StatefulWidget {
   const BrandSplash({super.key, required this.child});
   final Widget child;
+  static const duration = Duration(seconds: 12);
 
   @override
   State<BrandSplash> createState() => _BrandSplashState();
@@ -17,9 +18,14 @@ class _BrandSplashState extends State<BrandSplash> {
   @override
   void initState() {
     super.initState();
-    _timer = Timer(const Duration(milliseconds: 1800), () {
-      if (mounted) setState(() => _ready = true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _timer = Timer(BrandSplash.duration, _continue);
     });
+  }
+
+  void _continue() {
+    _timer?.cancel();
+    if (mounted && !_ready) setState(() => _ready = true);
   }
 
   @override
@@ -58,13 +64,31 @@ class _BrandSplashState extends State<BrandSplash> {
                 ),
                 const SizedBox(height: 12),
                 const Text(
-                  'Smart Financial Tracker is a venture by Emre Erginler.',
+                  'Smart Financial Tracker\nis a venture by',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Color(0xFFD1FAE5),
-                    fontSize: 14,
+                    fontSize: 15,
                     height: 1.5,
                   ),
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'Emre Erginler.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 32),
+                TextButton(
+                  onPressed: _continue,
+                  style: TextButton.styleFrom(
+                    foregroundColor: const Color(0xFFD1FAE5),
+                  ),
+                  child: const Text('Devam et'),
                 ),
               ],
             ),

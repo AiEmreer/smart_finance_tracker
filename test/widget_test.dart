@@ -11,11 +11,8 @@ Future<void> openApp(
 ]) async {
   SharedPreferences.setMockInitialValues(initial);
   await tester.pumpWidget(const FinanceApp());
-  expect(
-    find.text('Smart Financial Tracker is a venture by Emre Erginler.'),
-    findsOneWidget,
-  );
-  await tester.pump(const Duration(seconds: 2));
+  expect(find.text('Emre Erginler.'), findsOneWidget);
+  await tester.pump(const Duration(seconds: 12));
   await tester.pumpAndSettle();
 }
 
@@ -35,6 +32,55 @@ void main() {
     expect(find.text('Finans Takibim'), findsOneWidget);
   });
 
+  testWidgets('Brand name remains visible for 12 seconds and can be skipped', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const FinanceApp());
+    expect(find.text('Emre Erginler.'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 11));
+    expect(find.text('Emre Erginler.'), findsOneWidget);
+    expect(find.text('Finans Takibim'), findsNothing);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(find.text('Finans Takibim'), findsOneWidget);
+    expect(find.text('Emre Erginler.'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(const FinanceApp());
+    await tester.tap(find.text('Devam et'));
+    await tester.pumpAndSettle();
+    expect(find.text('Finans Takibim'), findsOneWidget);
+  });
+
+  testWidgets(
+    'Separate bills are selectable and legacy records retain their category',
+    (tester) async {
+      final date = DateTime.now().toIso8601String();
+      await openApp(tester, {
+        'expenses': jsonEncode([
+          {
+            'amount': 100,
+            'category': 'Faturalar',
+            'description': 'Eski kayıt',
+            'date': date,
+          },
+        ]),
+      });
+      await tapLabel(tester, 'Harcama Ekle');
+      await tester.enterText(find.byType(TextFormField), '350');
+      await tester.tap(find.byType(DropdownButtonFormField<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Elektrik Faturası').last);
+      await tester.pumpAndSettle();
+      await tapLabel(tester, 'Kaydet');
+      final prefs = await SharedPreferences.getInstance();
+      final records = jsonDecode(prefs.getString('expenses')!) as List;
+      expect(records.first['category'], 'Faturalar');
+      expect(records.last['category'], 'Elektrik Faturası');
+      expect(records.last['amount'], 350);
+    },
+  );
+
   testWidgets('Existing budget is retained; zero saves and reloads', (
     tester,
   ) async {
@@ -53,7 +99,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pumpAndSettle();
     await tester.pumpWidget(const FinanceApp());
-    await tester.pump(const Duration(seconds: 2));
+    await tester.pump(const Duration(seconds: 12));
     await tester.pumpAndSettle();
     expect(remaining(tester), '0,00 TL');
   });

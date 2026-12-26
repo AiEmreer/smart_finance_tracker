@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'dart:convert';
 
 import 'money.dart';
+import 'categories.dart';
 import 'brand.dart';
 import 'privacy.dart';
 import 'record_dialog.dart';
@@ -136,29 +137,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   bool _finishingVoice = false;
   String _recognizedText = '';
   double? _voiceAmount;
-
-  String categoryFromSpeech(String text) {
-    final lower = text.toLowerCase();
-    if (RegExp(r'market|alışveriş|mağaza|kıyafet|ayakkabı|bakkal')
-        .hasMatch(lower)) {
-      return 'Alışveriş';
-    }
-    if (RegExp(r'otobüs|metro|taksi|benzin|ulaşım|dolmuş|tramvay')
-        .hasMatch(lower)) {
-      return 'Ulaşım';
-    }
-    if (RegExp(r'kira|fatura|elektrik|su faturası|internet faturası|doğalgaz')
-        .hasMatch(lower)) {
-      return 'Faturalar';
-    }
-    if (RegExp(r'sinema|oyun|konser|eğlence').hasMatch(lower)) {
-      return 'Eğlence';
-    }
-    if (RegExp(r'yemek|kahve|restoran|kafe|burger|pizza|çay').hasMatch(lower)) {
-      return 'Yemek';
-    }
-    return 'Diğer';
-  }
 
   Future<void> startListening() async {
     if (_isListening || _finishingVoice || _startingVoice || _saving) return;
@@ -295,14 +273,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   double monthlyBudget = 0;
   final List<Expense> expenses = [];
   final List<Income> incomes = [];
-  static const expenseCategories = [
-    'Yemek',
-    'Ulaşım',
-    'Alışveriş',
-    'Eğlence',
-    'Faturalar',
-    'Diğer',
-  ];
   static const incomeCategories = [
     'Burs',
     'Maaş',
@@ -643,6 +613,13 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       Colors.purple,
       Colors.red,
       Colors.indigo,
+      Colors.brown,
+      Colors.cyan.shade700,
+      Colors.pink.shade700,
+      Colors.green.shade700,
+      Colors.deepOrange.shade900,
+      Colors.blueGrey,
+      Colors.amber.shade900,
     ];
     return Card(
       child: Padding(
